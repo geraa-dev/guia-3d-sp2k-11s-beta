@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Gerardo Cervantes">
+<title>SP2K-11S Beta · Desarme guiado 3D</title>
+<meta name="claude:search" content="Beta de la guía 3D interactiva para desarmar el proyector de cine Barco SP2K-11S: cubiertas, filtros, lente y módulo controlador láser paso a paso, con demostración, vista por dentro y códigos de error de muestra. Interfaz provisional negra, en contorno naranja.">
+
+<!-- Estilos. El orden importa: los de la beta van al final -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/escena.css">
+<link rel="stylesheet" href="css/herramientas.css">
+<link rel="stylesheet" href="css/cubo.css">
+<link rel="stylesheet" href="css/panel.css">
+<link rel="stylesheet" href="css/ficha.css">
+<link rel="stylesheet" href="css/codigos.css">
+<link rel="stylesheet" href="css/conectores.css">
+<link rel="stylesheet" href="css/reproductor.css">
+<link rel="stylesheet" href="css/ventanas.css">
+<link rel="stylesheet" href="css/carga.css">
+<link rel="stylesheet" href="css/pantallas.css">
+<link rel="stylesheet" href="css/beta.css">
+<link rel="stylesheet" href="css/interfaz-beta.css">
+</head>
+
+<body>
+
+<!-- Pantalla de carga: se quita sola cuando el modelo está listo -->
+<div id="boot"><b>SP2K-11S</b><p>Desarme guiado en 3D</p><p id="loading">Beta 0.1. Armando el modelo…</p></div>
+
+<!-- Aquí se dibuja el 3D (js/modelo/escena.js) -->
+<div id="stage"></div>
+
+<!-- Globo con el nombre de lo que está bajo el mouse -->
+<div id="tip"></div>
+
+<!-- Título, versión y qué significa el contorno naranja -->
+<div class="brand"><div class="titulo"><h1>SP2K-11S</h1><button id="bBeta" type="button" title="Qué trae esta beta y qué sigue">BETA 0.1</button><span id="leyenda">Próximamente</span></div><p class="aviso">Interfaz provisional</p></div>
+
+<!-- Barra de herramientas. Sus botones los pone js/interfaz/herramientas.js -->
+<button class="key" id="menu" type="button" aria-expanded="false" aria-controls="rail"></button>
+<div id="rail" role="toolbar" aria-label="Herramientas de vista"></div>
+
+<!-- Cubo de vistas y zoom -->
+<div id="nav">
+  <div class="cube"><div id="cube"></div></div>
+  <div class="zoom">
+    <button id="zIn" type="button" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zOut" type="button" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="zHome" type="button" aria-label="Ver completo" title="Ver completo"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
+  </div>
+</div>
+
+<!-- Panel de la derecha (abajo en el celular). Tiene tres vistas y solo se ve una -->
+<aside id="panel" aria-label="Piezas del proyector">
+  <button id="grab" type="button" aria-label="Subir o bajar el panel"></button>
+
+  <!-- Vista 1: buscador y lista de piezas, conectores o códigos -->
+  <div class="view" id="vList">
+    <div class="top">
+      <div id="tabs"></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" type="search" placeholder="Pieza, tornillo o código" aria-label="Buscar pieza, tornillo, herramienta o código de error" autocomplete="off"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <details class="safe"><summary>Apaga y desconecta la red y la UPS antes de tocar nada</summary><p>Apagar el proyector y desconectar la alimentación en las terminales de red y en la entrada de UPS (para revisar los filtros frontal y trasero no hace falta). Pulsera antiestática conectada a tierra para tarjetas y fuente. Guantes sin talco para óptica. Solo personal capacitado: láser de alta potencia y alto voltaje. Los procedimientos son del manual de servicio; en caso de duda, manda el manual.</p></details>
+    <div id="res"></div>
+    <div class="foot"><span id="cnt">0 de 20 fuera</span><progress id="bar" max="20" value="0" aria-label="Piezas retiradas"></progress></div>
+  </div>
+
+  <!-- Vista 2: ficha de una pieza -->
+  <div class="view" id="vPart" hidden>
+    <button id="back" type="button"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg><span id="backT">Todas las piezas</span></button>
+    <div id="det"></div>
+    <div id="acts"></div>
+  </div>
+
+  <!-- Vista 3: ficha de un código de error -->
+  <div class="view" id="vErr" hidden>
+    <button id="eback" type="button"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>Todos los códigos</button>
+    <div id="edet"></div>
+  </div>
+</aside>
+
+<!-- Desarme guiado: avance, paso actual y botones -->
+<section id="player" hidden aria-label="Desarme en curso">
+  <div id="segs"></div>
+  <p id="plh"></p><p id="plt" aria-live="polite"></p>
+  <div class="pl" id="plc"></div>
+</section>
+
+<!-- Barra de la demostración (js/interfaz/demostracion.js) -->
+<section id="demo" hidden aria-label="Demostración en curso"><p id="demoT" aria-live="polite"></p><button class="key" id="demoX" type="button">Salir</button></section>
+
+<!-- Aviso corto que aparece y se va -->
+<div id="toast" role="status"></div>
+
+<!-- Ventana de ayuda -->
+<dialog id="help">
+  <h2 tabindex="-1" autofocus>Cómo usar la guía</h2>
+  <table>
+    <tr><td>Girar</td><td>Arrastra el proyector, o toca una cara del cubo</td></tr>
+    <tr><td>Acercar</td><td>Rueda, pellizco o los botones + y −</td></tr>
+    <tr><td>Mover la vista</td><td>Clic derecho o dos dedos</td></tr>
+    <tr><td>Elegir una pieza</td><td>Tócala en el modelo o búscala en la lista</td></tr>
+    <tr><td>Quitarla</td><td>«Paso a paso» espera a que toques Siguiente; «Ver seguido» corre solo</td></tr>
+    <tr><td>Buscar un código de error</td><td>Escríbelo como sale en pantalla: EN4102704</td></tr>
+  </table>
+  <h4>Colores</h4>
+  <p>Naranja: la pieza elegida y sus tornillos. Azul: lo que hay que quitar antes. Cuerpo oscuro con contorno naranja: piezas que todavía no se pueden desarmar en esta beta.</p>
+  <h4>Teclado</h4>
+  <table>
+    <tr><td>/</td><td>Buscar</td></tr><tr><td>Enter</td><td>Quitar la pieza elegida paso a paso</td></tr><tr><td>← →</td><td>Paso anterior y siguiente</td></tr><tr><td>Espacio</td><td>Pausar o seguir</td></tr><tr><td>Z</td><td>Deshacer</td></tr><tr><td>Esc</td><td>Salir del desarme o volver a la lista</td></tr>
+  </table>
+  <h4>Alcance</h4>
+  <p>Es una beta: falta validarla en un equipo real antes de usarla para capacitar. Los procedimientos salen del manual de servicio Barco R5913196/11 (SP2K-S); en caso de duda, manda el manual. Las posiciones se midieron en fotos de equipos reales y el recorrido de los cables es aproximado. Guía interna de apoyo, no es un documento de Barco.</p>
+  <button class="key" data-close type="button">Entendido</button>
+  <!-- La firma: abre la ventana del autor -->
+  <button class="firma" id="bDev" type="button">Gerardo Cervantes</button>
+</dialog>
+
+<!-- Ventana "Qué sigue": lo que trae esta beta y lo que viene. Si abres más piezas en js/datos/beta.js, cambia aquí la lista -->
+<dialog id="sigue">
+  <h2 tabindex="-1" autofocus>Beta 0.1</h2>
+  <h4>Ya funciona</h4>
+  <ul class="ya">
+    <li>Cubiertas y tapas: 12 piezas</li>
+    <li>Filtros: 4 piezas</li>
+    <li>Lente de proyección</li>
+    <li>Módulo controlador láser (LDM)</li>
+    <li>Buscador, vista por dentro y camino de la luz</li>
+  </ul>
+  <h4>Próximamente</h4>
+  <ul>
+    <li>Procesador de luz, espejos y lentes internos</li>
+    <li>Fuente láser y rueda de fósforo</li>
+    <li>Tarjetas y servidor ICMP-X</li>
+    <li>Ventiladores, enfriador y fuente de poder</li>
+    <li>Conectores y cables de cada tarjeta</li>
+    <li>Catálogo de códigos de error con su solución</li>
+    <li>Validación en un equipo real</li>
+  </ul>
+  <p class="cierre">¿Qué te serviría más primero? Tu opinión decide el orden.</p>
+  <button class="key" data-close type="button">Cerrar</button>
+</dialog>
+
+<!-- Ventana del autor. Se abre desde la firma, al final de la Ayuda -->
+<dialog id="dev">
+  <p>Desarrollado por</p><h2 tabindex="-1" autofocus>Gerardo Cervantes</h2><p>Desarrollador JavaScript · Backend</p>
+  <pre><div class="r"><span>GET /desarrollador</span><b>200 OK</b></div>{
+  <u>"nombre"</u>: "Gerardo Cervantes",
+  <u>"rol"</u>: "Desarrollador JS",
+  <u>"enfoque"</u>: "Backend",
+  <u>"proyecto"</u>: "SP2K-11S en 3D",
+  <u>"version"</u>: "beta 0.1",
+  <u>"piezas_listas"</u>: 20,
+  <u>"estado"</u>: "en desarrollo"
+}</pre>
+  <button class="key" data-close type="button">Cerrar</button>
+</dialog>
+
+<!-- Los navegadores no dejan cargar módulos de JavaScript al abrir el archivo con doble clic.
+     En ese caso se avisa y se ofrece la versión de un solo archivo. -->
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('loading').innerHTML =
+      'Este es el proyecto para programar: ábrelo con Live Server.<br>' +
+      'Para verlo con doble clic, <a href="dist/index.html" style="color:#ff6a13">abre dist/index.html</a>.';
+  }
+</script>
+
+<!-- three.js: la librería que dibuja en 3D, y su control de cámara -->
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+
+<!-- Todo el código del proyecto empieza en este archivo -->
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

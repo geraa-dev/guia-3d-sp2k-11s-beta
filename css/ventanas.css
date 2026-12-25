@@ -1,0 +1,94 @@
+/*
+  Las ventanas de Ayuda y del autor.
+*/
+
+/* Las dos ventanas */
+dialog {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  width: min(620px, calc(100vw - 28px));
+  max-height: min(86vh, 820px);
+  overflow-y: auto;
+}
+dialog::backdrop {
+  background: #000b;
+}
+dialog h2 {
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+dialog h2:focus-visible {
+  outline: 0;
+}
+dialog h4 {
+  font-size: 20px;
+  margin: 22px 0 8px;
+}
+dialog table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+}
+dialog td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+dialog td:first-child {
+  font-weight: 600;
+  padding-right: 18px;
+  width: 42%;
+}
+dialog p {
+  line-height: 1.5;
+}
+dialog .key {
+  margin-top: 22px;
+  width: 100%;
+}
+
+/* Ventana del autor */
+#dev {
+  width: min(460px, calc(100vw - 28px));
+}
+#dev h2 {
+  font-size: 42px;
+  margin: 2px 0 4px;
+}
+#dev > p {
+  color: var(--mute);
+}
+
+/* La respuesta que parece de una API */
+#dev pre {
+  margin: 18px 0 0;
+  background: #000;
+  border-radius: 12px;
+  padding: 16px;
+  font:
+    clamp(13px, 3.6vw, 15px)/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-x: auto;
+}
+#dev .r {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #2a2a2d;
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+  color: var(--mute);
+}
+#dev .r b {
+  color: var(--acc);
+}
+#dev u {
+  text-decoration: none;
+  color: var(--acc);
+}

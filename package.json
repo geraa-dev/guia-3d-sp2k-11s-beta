@@ -1,0 +1,14 @@
+{
+  "name": "guia-3d-sp2k-11s-beta",
+  "version": "0.1.0",
+  "description": "Beta de la guía 3D interactiva para desarmar el proyector Barco SP2K-11S",
+  "author": "Gerardo Cervantes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "construir": "node herramientas/construir.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

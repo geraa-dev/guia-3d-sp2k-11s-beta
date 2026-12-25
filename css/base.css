@@ -1,0 +1,131 @@
+/*
+  Colores, letra y botones que usa toda la página.
+
+  Naranja = lo que se toca o lo que toca hacer. Azul = lo que estorba.
+  Los colores están en :root; cambiando uno ahí cambia en toda la guía.
+*/
+
+/* --bg fondo · --panel paneles · --up botones · --line bordes · --ink texto · --mute texto gris
+   --acc naranja · --on texto sobre naranja · --soft naranja muy oscuro · --blk azul · --sh alto del panel en celular */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --panel: #0d0d0f;
+  --up: #19191c;
+  --line: #2d2d32;
+  --ink: #f5f4f2;
+  --mute: #a7a6a9;
+  --acc: #ff6a13;
+  --on: #160800;
+  --soft: #2b1407;
+  --blk: #58b7ff;
+  --sh: 0px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 Barlow,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Barlow Condensed', Barlow, sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+}
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* .key = botón grande; .pri = el principal, en naranja */
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: var(--up);
+  font-weight: 600;
+  border: 1px solid var(--line);
+  line-height: 1.2;
+}
+.key svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.key:hover:not(:disabled) {
+  border-color: var(--mute);
+}
+.key.pri {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--on);
+}
+.key.pri:hover:not(:disabled) {
+  background: #ff8238;
+  border-color: #ff8238;
+}
+
+/* Si el sistema pide menos movimiento, se quitan las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

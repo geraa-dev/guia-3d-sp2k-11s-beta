@@ -1,0 +1,203 @@
+/*
+  El panel de la derecha: buscador, filtros y lista.
+*/
+
+#panel {
+  position: fixed;
+  right: 12px;
+  top: 12px;
+  bottom: 12px;
+  width: 400px;
+  background: var(--panel);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 3;
+}
+
+/* El asa para subir el panel: solo en el celular */
+#grab {
+  display: none;
+}
+
+/* Cada vista del panel: lista, pieza o código */
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.top {
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Buscador */
+.search {
+  position: relative;
+}
+.search svg {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  width: 22px;
+  height: 22px;
+  color: var(--mute);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  min-height: 48px;
+  font-size: 17px;
+  padding: 8px 14px 8px 46px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--up);
+}
+.search input::placeholder {
+  color: var(--mute);
+}
+
+/* Filtros */
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 12px -18px 0;
+  padding: 0 18px 2px;
+  scrollbar-width: none;
+}
+.chips button {
+  flex: none;
+  min-height: 36px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: var(--up);
+  font-size: 15px;
+  font-weight: 500;
+}
+.chips button.on {
+  background: var(--ink);
+  color: #000;
+}
+
+/* Aviso de seguridad */
+.safe {
+  padding: 12px 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  background: var(--soft);
+}
+.safe summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #ffb488;
+  min-height: 26px;
+}
+.safe p {
+  margin-top: 6px;
+}
+
+/* Resultados */
+#res {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 18px;
+  scrollbar-color: #3a3a40 transparent;
+}
+#res h3 {
+  font-size: 19px;
+  padding: 18px 18px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#res h3 span {
+  font:
+    500 14px Barlow,
+    sans-serif;
+  color: var(--mute);
+}
+#res button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 7px 18px;
+}
+#res button:hover {
+  background: var(--up);
+}
+#res b {
+  font-weight: 500;
+  line-height: 1.2;
+}
+#res small {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.2;
+  grid-column: 1;
+}
+
+/* Estado de la pieza: .ok se puede quitar, .out está fuera */
+#res em {
+  grid-column: 2;
+  grid-row: 1/3;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--mute);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#res em svg {
+  width: 16px;
+  height: 16px;
+}
+#res em.ok {
+  color: var(--ink);
+}
+#res em.out {
+  color: var(--acc);
+  font-weight: 600;
+}
+#res .none {
+  padding: 20px 18px;
+  color: var(--mute);
+}
+
+/* Avance: "x de 84 fuera" */
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 12px 18px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+.foot progress {
+  flex: 1;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--up);
+}
+.foot progress::-webkit-progress-bar {
+  background: var(--up);
+}
+.foot progress::-webkit-progress-value {
+  background: var(--acc);
+}
+.foot progress::-moz-progress-bar {
+  background: var(--acc);
+}
+.foot span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

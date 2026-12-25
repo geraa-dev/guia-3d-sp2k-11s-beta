@@ -1,0 +1,284 @@
+/*
+  La ficha de una pieza: tornillos, orden, pasos y datos.
+*/
+
+/* Botón de regresar */
+#back,
+#eback {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 14px;
+  font-weight: 500;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+}
+#back:hover,
+#eback:hover {
+  color: var(--ink);
+}
+#back svg,
+#eback svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* #det = ficha de pieza, #edet = ficha de código */
+#det,
+#edet {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 18px 26px;
+  scrollbar-color: #3a3a40 transparent;
+}
+#det h2,
+#edet h2 {
+  font-size: 32px;
+  text-wrap: balance;
+}
+#det .en,
+#edet .en {
+  color: var(--mute);
+  font-size: 15px;
+  margin-top: 5px;
+}
+#det .st,
+#edet .st {
+  margin-top: 10px;
+  font-weight: 500;
+}
+#det .st.lock {
+  color: var(--blk);
+}
+#det .st.out {
+  color: var(--acc);
+}
+#det h3,
+#edet h3 {
+  font-size: 21px;
+  margin: 26px 0 10px;
+}
+
+/* Herramienta que se necesita */
+.kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kit li {
+  list-style: none;
+  background: var(--up);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* Tornillería: dibujo, cantidad y medida */
+.hw {
+  display: grid;
+  gap: 12px;
+}
+.hw li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  list-style: none;
+}
+.hw figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  font-size: 13px;
+  line-height: 1.1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hw svg {
+  width: 34px;
+  height: 34px;
+  color: var(--acc);
+}
+.hw b {
+  font-weight: 600;
+}
+.hw p {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #d2d1d4;
+}
+
+/* Recuadro de advertencia */
+.warn {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.4;
+  margin-top: 16px;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.warn svg {
+  width: 24px;
+  height: 24px;
+  color: var(--acc);
+}
+
+/* Orden de desarme, numerado en azul */
+.way {
+  counter-reset: w;
+  display: grid;
+  gap: 2px;
+}
+.way li {
+  list-style: none;
+  counter-increment: w;
+}
+.way button,
+.way strong {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  border-radius: 9px;
+  padding: 4px 6px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.way button:hover {
+  background: var(--up);
+}
+.way button::before,
+.way strong::before {
+  content: counter(w);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--blk);
+  color: var(--blk);
+  font-size: 14px;
+  font-weight: 600;
+}
+.way strong::before {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--on);
+}
+
+/* Pasos. .now es el que se está viendo; .p0 es el de cortar la corriente */
+.steps {
+  counter-reset: s;
+  display: grid;
+  gap: 4px;
+}
+.steps li {
+  list-style: none;
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.steps li::before {
+  content: counter(s);
+  font:
+    700 20px/1.1 'Barlow Condensed',
+    sans-serif;
+  color: var(--mute);
+  text-align: center;
+}
+.steps li.p0 {
+  counter-increment: none;
+}
+.steps li.p0::before {
+  content: '0';
+}
+.steps li.now {
+  background: var(--acc);
+  color: var(--on);
+  font-weight: 600;
+}
+.steps li.now::before {
+  color: var(--on);
+}
+.steps.live li:not(.p0) {
+  cursor: pointer;
+}
+
+/* Lista normal */
+.txt {
+  display: grid;
+  gap: 9px;
+  padding-left: 18px;
+  line-height: 1.45;
+}
+
+/* Botones que llevan a otra pieza */
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.go button {
+  background: var(--up);
+  border-radius: 9px;
+  padding: 7px 12px;
+  min-height: 40px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.go button:hover {
+  color: var(--acc);
+}
+
+/* Tabla de datos */
+.data {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 16px;
+  font-size: 15px;
+}
+.data dt {
+  color: var(--mute);
+}
+
+/* Letra chica */
+.fine {
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+/* Botones de abajo */
+#acts {
+  border-top: 1px solid var(--line);
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#acts .key {
+  white-space: nowrap;
+  padding: 8px 14px;
+}
+#acts .pri {
+  flex: 1 1 180px;
+}
+#acts p {
+  flex-basis: 100%;
+  font-size: 14.5px;
+  color: var(--mute);
+  line-height: 1.35;
+}

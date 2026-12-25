@@ -1,0 +1,315 @@
+/*
+  La interfaz provisional de la beta: letra del sistema, esquinas rectas y todo en contorno,
+  igual que las piezas que faltan en el modelo.
+
+  Va al final para que gane a los demás.
+*/
+
+:root {
+  --panel: #0c0c0e;
+  --up: #16161a;
+  --line: #3b3b42;
+  --soft: #0c0c0e;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  font-size: 15px;
+}
+h1,
+h2,
+h3,
+h4,
+#boot b,
+.steps li::before,
+.fix li::before {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Todo casi recto y con línea, sin rellenos.
+   Los 2 px son necesarios: con 0, en pantallas angostas Chrome puede dejar de pintar el 3D detrás del panel. */
+#panel,
+#rail,
+#player,
+#demo,
+#toast,
+.zoom,
+dialog {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+.key,
+.search input,
+.kit li,
+.go button,
+.warn,
+.steps li,
+.fix li,
+.way button,
+#rail button,
+#bBeta,
+.t,
+#segs i,
+.foot progress,
+.pronto,
+#dev pre,
+#tip {
+  border-radius: 0;
+}
+.key,
+.kit li,
+.go button,
+.fix .go button,
+.search input {
+  background: none;
+  border: 1px solid var(--line);
+}
+.key.pri {
+  background: none;
+  border-color: var(--acc);
+  color: var(--acc);
+}
+.key.pri:hover:not(:disabled),
+#res .hola .pri:hover {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--on);
+}
+
+/* Fondo plano, sin degradado: las líneas del modelo resaltan más */
+#stage {
+  background: #26272b;
+}
+/* Sombra de la esquina, para que el título se lea cuando el modelo queda detrás */
+#stage::after {
+  background: radial-gradient(420px 120px at 0 0, #26272bf5 45%, #26272b00 100%);
+}
+
+/* Encabezado */
+.brand h1 {
+  font-size: 24px;
+}
+#bBeta {
+  background: none;
+  border: 1px solid var(--acc);
+  color: var(--acc);
+  padding: 4px 7px;
+  font-size: 13px;
+}
+.brand .aviso {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--mute);
+}
+#leyenda {
+  font-size: 13px;
+}
+#leyenda::before {
+  border-radius: 0;
+}
+
+/* Herramientas. Las que faltan van con línea punteada */
+#rail {
+  top: 78px;
+  gap: 0;
+  padding: 0;
+  max-height: calc(100% - 94px);
+}
+#rail button {
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+#rail button:last-child {
+  border-bottom: 0;
+}
+#rail hr {
+  display: none;
+}
+#rail button[aria-pressed='true'] {
+  background: none;
+  box-shadow: inset 2px 0 var(--acc);
+}
+#rail .pendiente {
+  color: #85848a;
+}
+body:not(.en-demo) #rail .pendiente {
+  opacity: 1;
+}
+#rail .pendiente svg {
+  stroke-dasharray: 2 2.6;
+}
+#rail .pendiente i {
+  font-style: normal;
+  color: var(--acc);
+}
+
+/* Cubo de vistas, en contorno */
+.cube button {
+  background: none;
+  border: 1px solid var(--acc);
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Pestañas y filtros */
+#tabs {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  gap: 0;
+}
+#tabs button {
+  border-radius: 0;
+  font-weight: 500;
+}
+#tabs button + button {
+  border-left: 1px solid var(--line);
+}
+#tabs button[aria-pressed='true'] {
+  background: none;
+  color: var(--acc);
+  box-shadow: inset 0 -2px var(--acc);
+}
+.chips button {
+  border-radius: 0;
+  background: none;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.chips button.on {
+  background: none;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Lista */
+.safe {
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+#res h3 {
+  font-size: 15px;
+  color: var(--mute);
+}
+#res button {
+  border-bottom: 1px solid #202024;
+}
+#res .hola {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#res .hola .key {
+  border: 1px solid var(--line);
+}
+#res .hola .key.pri {
+  border-color: var(--acc);
+}
+.prox {
+  margin: 0 18px 8px;
+  border: 1px dashed #5a4a40;
+}
+.prox summary,
+#res .prox button {
+  padding-inline: 12px;
+}
+
+/* Ficha */
+#det h2,
+#edet h2 {
+  font-size: 23px;
+}
+#det h3,
+#edet h3 {
+  font-size: 16px;
+  margin-top: 24px;
+}
+.warn {
+  background: none;
+  border: 1px solid var(--line);
+}
+.fix li.on {
+  background: none;
+}
+#plt {
+  font-size: 17px;
+}
+#demo p {
+  font-size: 16px;
+}
+dialog h2 {
+  font-size: 22px;
+}
+dialog h4 {
+  font-size: 16px;
+}
+#sigue li::before {
+  border-radius: 0;
+}
+#dev h2 {
+  font-size: 26px;
+}
+
+/* Recuadro de algo que falta, con renglones vacíos */
+.pronto,
+#res .pronto {
+  border: 1px dashed var(--acc);
+  padding: 14px;
+}
+#res .pronto h3 {
+  font-size: 18px;
+  color: var(--ink);
+  padding: 4px 0 8px;
+}
+.hueco {
+  display: grid;
+  gap: 11px;
+  padding: 14px;
+  border: 1px dashed #55555d;
+}
+#res .hueco {
+  margin: 0 18px 12px;
+}
+.hueco span {
+  height: 9px;
+  background: #26262b;
+}
+
+/* Firma, al final de la Ayuda */
+.firma {
+  display: block;
+  margin: 18px 0 0;
+  min-height: 32px;
+  font-size: 12px;
+  color: #77767c;
+}
+.firma:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 819px) {
+  #menu {
+    top: 74px;
+  }
+  #rail {
+    top: 126px;
+  }
+  #rail button {
+    border-right: 1px solid var(--line);
+  }
+  #panel {
+    border-radius: 2px 2px 0 0;
+    border-width: 1px 0 0;
+  }
+  .brand h1 {
+    font-size: 22px;
+  }
+}

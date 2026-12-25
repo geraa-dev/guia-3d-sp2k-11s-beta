@@ -1,0 +1,190 @@
+/*
+  Las pestañas y la ficha de un código de error.
+*/
+
+/* Pestañas */
+#tabs {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 4px;
+  background: var(--up);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+#tabs button {
+  min-height: 40px;
+  padding: 6px 6px;
+  border-radius: 9px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--mute);
+  line-height: 1.15;
+}
+#tabs button[aria-pressed='true'] {
+  background: var(--acc);
+  color: var(--on);
+}
+#tabs span {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Etiqueta del tipo: e error, w advertencia, i informativo, c precaución, v aviso, m mantenimiento */
+.t {
+  font:
+    600 13px/1 Barlow,
+    sans-serif;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-right: 9px;
+  color: #000;
+  white-space: nowrap;
+}
+.t.e {
+  background: #ff5a4a;
+}
+.t.w {
+  background: #ffcf3f;
+}
+.t.i,
+.t.c {
+  background: var(--blk);
+}
+.t.v {
+  background: #dcdbdd;
+}
+.t.m {
+  background: #6fc3ff;
+}
+
+/* Renglón de un código o de un conector */
+#res button.er,
+.codes button {
+  display: block;
+  padding-block: 10px;
+}
+.er b {
+  display: block;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.er small {
+  display: block;
+  font-size: 15px;
+  color: #d2d1d4;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+#res button.more {
+  color: var(--acc);
+  font-weight: 600;
+  display: block;
+}
+
+/* Códigos dentro de la ficha de una pieza */
+.codes {
+  margin: 0 -18px;
+}
+.codes button {
+  width: 100%;
+  padding-inline: 18px;
+  min-height: 44px;
+}
+.codes button:hover {
+  background: var(--up);
+}
+.codes summary {
+  cursor: pointer;
+  color: var(--acc);
+  font-weight: 600;
+  padding: 12px 18px;
+}
+#edet .st {
+  margin: 0 0 8px;
+  color: var(--mute);
+}
+#edet h2 {
+  font-size: 40px;
+  overflow-wrap: anywhere;
+}
+
+/* Qué significa el código */
+.mean {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+#edet .en {
+  margin-top: 10px;
+}
+
+/* Lo que dice el número: ranura o placa */
+.dec {
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--acc);
+}
+
+/* Qué revisar. .has tiene piezas; .on es la causa elegida */
+.fix {
+  counter-reset: f;
+  display: grid;
+  gap: 6px;
+  margin: 0 -8px;
+}
+.fix li {
+  list-style: none;
+  counter-increment: f;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.fix li::before {
+  content: counter(f);
+  font:
+    700 24px/1.05 'Barlow Condensed',
+    sans-serif;
+  color: var(--acc);
+  text-align: center;
+}
+.fix li.has {
+  cursor: pointer;
+}
+.fix li.has:hover {
+  background: var(--up);
+}
+.fix li.on {
+  border-color: var(--acc);
+  background: var(--soft);
+}
+.fix b {
+  font-weight: 600;
+  line-height: 1.3;
+  display: block;
+}
+.fix p {
+  line-height: 1.42;
+  margin-top: 3px;
+  color: #dad9dc;
+}
+.fix .go {
+  margin-top: 10px;
+}
+.fix .go button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #2a2a2f;
+}
+.fix .go svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--acc);
+}

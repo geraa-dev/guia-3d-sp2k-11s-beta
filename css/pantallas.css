@@ -1,0 +1,120 @@
+/*
+  Ajustes para pantallas chicas y celular. Va al final para que gane a los demás.
+*/
+
+/* Laptop chica */
+@media (max-width: 1080px) {
+  #panel {
+    width: 348px;
+  }
+  #nav {
+    right: 384px;
+  }
+  #player,
+  #toast {
+    right: 372px;
+  }
+}
+
+/* Pantalla de poca altura */
+@media (max-height: 760px) and (min-width: 820px) {
+  #rail button {
+    padding: 6px 2px 5px;
+  }
+  #rail svg {
+    width: 21px;
+    height: 21px;
+  }
+  #rail hr {
+    margin: 1px auto;
+  }
+}
+
+/* Celular: el panel pasa abajo */
+@media (max-width: 819px) {
+  #panel {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: var(--sh);
+    border-radius: 20px 20px 0 0;
+    transition: height 0.22s ease;
+  }
+  #panel.drag {
+    transition: none;
+  }
+  #grab {
+    display: block;
+    flex: none;
+    height: 26px;
+    touch-action: none;
+    cursor: ns-resize;
+    width: 100%;
+  }
+  #grab::before {
+    content: '';
+    display: block;
+    width: 46px;
+    height: 5px;
+    border-radius: 9px;
+    background: #56565d;
+    margin: 10px auto 0;
+  }
+  .top {
+    padding-top: 4px;
+  }
+  .running #panel {
+    height: 0;
+  }
+  #nav {
+    right: 10px;
+    top: 14px;
+  }
+  #menu {
+    display: flex;
+    position: fixed;
+    left: 14px;
+    top: 106px;
+    z-index: 2;
+    background: var(--panel);
+    min-height: 44px;
+    padding: 6px 14px;
+  }
+  #rail {
+    display: none;
+    left: 14px;
+    right: 14px;
+    top: 158px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-height: none;
+  }
+  #rail.open {
+    display: grid;
+    z-index: 4;
+  }
+  #rail button {
+    width: auto;
+  }
+  #rail hr {
+    display: none;
+  }
+  #player {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  #toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(var(--sh) + 12px);
+    max-width: none;
+  }
+  #plt {
+    font-size: 18px;
+  }
+  .brand h1 {
+    font-size: 30px;
+  }
+}
